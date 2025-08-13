@@ -36,18 +36,18 @@ const CartMobile = () =>{
     }
     return(
         <>
-        <div>
+        {cartProducts.length!==0 ? <div className='flex flex-col justify-between overflow-y-auto no-scrollbar'>
            <h1 className='text-center mt-3'>Checkout</h1>
            <h1 className='text-right mr-3'>Items: {cartProducts.length}</h1>
-          <div className='h-[720px] flex flex-col justify-between'>
-            <ul >
+          <div className='flex flex-col justify-between'>
+            <ul>
            {cartProducts.map((item)=>{
                 return(
                 <>
-                <div className='mt-10'>
+                <div className='mt-10 ml-2'>
                 <div className='flex flex-row justify-between items-center mb-2 mt-2'>
                 <div className='flex flex-row justify-start items-center'>
-                  <img src={item.image} className='h-[120px] w-[150px]' alt={item.name} />
+                  <img src={item.image} className='h-[120px] w-[150px] rounded-sm' alt={item.name} />
                   <div className='flex flex-col ml-10'>
                     <p className="text-sm font-medium line-clamp-2">{item.name}</p>
                     <p className="text-sm text-[gray] m-1">{item.weight}</p>
@@ -65,12 +65,27 @@ const CartMobile = () =>{
             )
            })}
            </ul>
-            <div className='flex flex-row justify-around mr-4 my-4 w-full'>
+            <div className="flex flex-row justify-around mr-4 my-4" style={{"margin-bottom" : "20%"}}>
           <p className='mb-6'> Total ({cartProducts.length} items) : ₹{totalAmount}</p>
-          <button className='bg-[#088C03] px-3 py-2 rounded-lg text-[#ffffff] mb-6' onClick={onNavigate}>Checkout</button>
+          <button className='bg-[#088C03] px-3 rounded-lg text-[#ffffff] mb-6 py-1' onClick={onNavigate}>Checkout</button>
         </div> 
-        </div>  
+        </div> 
+         <footer className="w-full bottom-0 z-50 fixed bg-[#ffffff] mt-6">
+                <FooterMobile/>
+            </footer>
+        </div> : 
+        <>  
+        <div className='flex flex-col'>
+           <div className='flex flex-col justify-center items-center min-h-[88vh]'>
+        <img src="https://res.cloudinary.com/dpqs7ibuh/image/upload/v1754391602/Logo_qzeygb.png" alt="logo" className='size-12'/>
+        <p className='mt-1'>Cart is empty</p>
+      </div>
+      <footer className="w-full bottom-0 z-50 sticky bg-[#ffffff] mt-6">
+                <FooterMobile/>
+            </footer>
         </div>
+            </>}
+        
         
        </>
     )

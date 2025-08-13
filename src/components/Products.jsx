@@ -38,9 +38,10 @@ function Products(props){
                                 <p className="text-sm font-semibold">{item.price}</p>
                             </div>
                             {cartProducts?.some((cartItem)=>cartItem.id===item.id)? <div className="flex flex-row border-1 border-[#088C03] text-[#088C03] rounded-md py-1 px-3 ml-2.5">
-                                <button onClick={()=>onIncrement(item)} className="">+</button>
-                                <p className="mx-2.5"><Count cartProducts={cartProducts} id={item.id}/></p>                                
-                                <button onClick={()=>onDecrement(item)} className="">-</button>
+                                <button onClick={()=>onDecrement(item)} className="">-</button> 
+                                <p className="mx-2.5"><Count cartProducts={cartProducts} id={item.id}/></p>  
+                                <button onClick={()=>onIncrement(item)} className="">+</button>                              
+                                
                             </div>:<button className="border-1 border-[#088C03] text-[#088C03] rounded-md py-1 px-5 ml-3" onClick={()=>addButton(item)}>Add</button>}
                         </div>
                     </div>

@@ -7,7 +7,9 @@ function Categories(props){
     const [click, setClick] = useState("All")
     
 
-    
+    const selectCategory = (name)=>{
+      setClick(name)
+    }
     return (
          
          <div>
@@ -20,7 +22,7 @@ function Categories(props){
            {packages.map((each) => (
           <li
             key={each.name} className={`ml-2 px-2 py-2 font-semibold ${click === each.name? "text-white bg-[#088C03] rounded-lg": ""}`}>
-            <a href={`#${each.name}`} onClick={() => selectCategory(each.name)}>{each.name}</a>
+            <a href={`#${each.name}`} onClick={() => selectCategory(each.name)} className="scroll-mt-[100px]">{each.name}</a>
           </li>
         ))}
       </ul>

@@ -45,16 +45,11 @@ function Cart() {
     }
   return (
    isMobile ? 
-  <> 
-  
+    <> 
    <div>
       <CartMobile/>
     </div>
-      <footer className="w-full bottom-0 w-screen z-50 sticky bg-[#ffffff] mt-6">
-                <FooterMobile/>
-            </footer>
-    
-  </>
+   </>
      :
     (<div>
       <Header/>
@@ -88,15 +83,24 @@ function Cart() {
           <button className='bg-[#088C03] px-3 py-2 rounded-lg text-[#ffffff] ml-2' onClick={onNavigate}>Checkout</button>
         </div>
         </ul>
-     </div>:
-      <div className='flex flex-col justify-center items-center h-[90vh] w-[90vw]'>
-        <img src="https://res.cloudinary.com/dpqs7ibuh/image/upload/v1754391602/Logo_qzeygb.png" alt="logo" className='size-12'/>
-        <p className='mt-1'>Cart is empty</p>
-      </div>}
-      <Footer /> 
-      </div>)
-    
-  )
+     </div> 
+      :
+
+      
+      <div className='flex flex-col min-h-[52vh]'>
+        <div className='flex-1 flex flex-col justify-center items-center'>
+        <img src="https://res.cloudinary.com/dpqs7ibuh/image/upload/v1754391602/Logo_qzeygb.png" alt="logo" className='size-12 ml-3'/>
+        <p>Cart is empty</p>
+        </div>
+      </div> 
+      }
+        <footer className="bottom-0 w-screen z-50">
+            <Footer /> 
+        </footer>
+      </div>
+      )
+  
+    )
 }
 
 export default Cart

@@ -5,22 +5,20 @@ import Cookies from 'js-cookie';
 import { useState } from 'react';
 function Header() {
   const navigate = useNavigate();
-  const [color , setColor] = useState(false)
+
   const onClickLogOut = ()=>{
     Cookies.remove('jwt_token')
     navigate('/',{replace:true})
   }
-  const onHome = ()=>{
-      setColor(true)
-  }
+
   console.log(onClickLogOut)
   return (
-    <div className='flex flex-row justify-between p-3 bg-[#D8D8D833] z-50 '>
+    <div className='flex flex-row justify-between p-3 bg-[#D8D8D833] z-50'>
        <img src="https://res.cloudinary.com/dybw1km5u/image/upload/v1752594835/Logo_2_ngn5cx.png" className='h-16 w-22'/>
       <div>
         <ul  className='flex flex-row m-4'>
           <li>
-              <Link to='/home' onClick={onHome} className={`${color ? "border-b-2 border-b-[#088C03] m-3 text-[#088C03]" : "m-3"}`}>Home</Link>
+              <Link to='/home'>Home</Link>
           </li>
           <li>
             <Link to='/cart' className='m-3'>Cart</Link>
