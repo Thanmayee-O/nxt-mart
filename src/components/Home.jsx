@@ -73,7 +73,7 @@ function Home(){
                 <div className="sticky top-0 self-start w-[20vw]">
                     <Categories packages={packages} />
                 </div>
-                <div className="mt-8">
+                <div className="mt-8 ml-4">
                     {packages.map((each)=>{
                         return(
                             <div className="mb-8" id={each.name}>

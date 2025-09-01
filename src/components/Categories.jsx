@@ -14,7 +14,7 @@ function Categories(props){
          
          <div>
              <h1 className="text-xl text-[#088C03] font-semibold ml-4 mt-8">Categories</h1>
-              <ul className="flex flex-col justify-start items-start">
+              <ul className="flex flex-col justify-start items-start max-h-[500px] overflow-y-auto mr-7 no-scrollbar">
             <li
                className={`px-3 py-2 ml-2 mt-2 font-semibold ${
                click === "All" ? "text-white bg-[#088C03] rounded-lg" : ""}`} onClick={() => selectCategory("All")}>All
